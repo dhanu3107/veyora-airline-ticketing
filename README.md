@@ -1,5 +1,10 @@
 # Veyora Airline Ticketing
 
+Veyora is a full-stack flight search and booking-request prototype built for international students, expats, and first-time travelers. Powered by a decoupled **Next.js (TypeScript)** frontend and a **FastAPI (Python)** backend, it focuses on transparent upfront pricing, clear 35–40 kg checked baggage allowances, multi-language support (`EN` / `DE` / `SI`), and a data-minimal booking flow (DSGVO Art. 6(1)(b)).
+
+> **Note:** Academic portfolio project built for demonstration purposes. All routes and fares shown in demo mode are sample data; no real tickets are issued and no live payments are processed.
+
+
 A multilingual flight search and booking-request web app for international students, overseas workers,
 expats and first-time travellers. Airport search covers the whole world (135 airports listed, any IATA
 code can be typed).
