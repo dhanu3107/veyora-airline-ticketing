@@ -1,0 +1,14 @@
+# Veyora backend - runtime dependencies
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.8,<3.0
+pydantic-settings>=2.4,<3.0
+email-validator>=2.1,<3.0
+SQLAlchemy>=2.0.30,<2.1
+psycopg[binary]>=3.2,<4.0      # only used when DATABASE_URL points to PostgreSQL
+PyJWT>=2.8,<3.0
+cryptography>=42
+python-multipart>=0.0.9        # form login (works with the Authorize button in /docs)
+requests>=2.32,<3.0
+airportsdata>=20250101          # coordinates + time zones for demo schedules
+tzdata>=2024.1                  # time zones on minimal Linux images

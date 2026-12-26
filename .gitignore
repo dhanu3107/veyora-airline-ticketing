@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# local data (may contain personal data)
+*.db
+database/
+_old_streamlit_backup/
+
+# Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Node
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.vercel/
+
+.DS_Store

@@ -1,0 +1,27 @@
+# Render Blueprint for the API. Values marked "sync: false" are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: veyora-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: veyora-backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL        # Supabase "Session pooler" connection string
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS     # your Vercel URL, e.g. https://veyora-web.vercel.app
+        sync: false
+      - key: DUFFEL_API_TOKEN    # optional, duffel_test_ keys only
+        sync: false
+      - key: SEED_DEMO_DATA
+        value: "true"

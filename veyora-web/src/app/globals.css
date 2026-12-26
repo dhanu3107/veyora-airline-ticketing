@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Layered espresso palette. Raw values live here; Tailwind utilities below point at them. */
+:root {
+  --espresso-950: #1f110b;  /* deep roast: hero base, footer */
+  --espresso-900: #311b12;  /* primary buttons, headings, body text */
+  --cocoa-800: #4a2b1d;     /* hero glow, button hover */
+  --mocha-700: #6b442e;     /* hover borders, secondary headings */
+  --cognac-600: #8f5b34;    /* icons, focus rings, key tags */
+  --bronze-500: #b8834b;    /* emblem trim, hairlines, decorative arcs (not for small text on light) */
+  --bark-600: #6e5647;      /* muted text on cream and ivory */
+  --almond-200: #dfcebc;    /* secondary text on dark surfaces */
+  --sand-200: #e4d5c3;      /* hairline borders */
+  --latte-100: #efe4d6;     /* chips, inactive pills, section tints */
+  --cream-50: #f7f0e6;      /* page canvas */
+  --ivory-0: #fffbf5;       /* elevated cards and search widget */
+  --field: #fbf6ef;         /* input tint */
+  --shadow-soft: 0 4px 12px rgb(49 27 18 / 0.05);
+  --shadow-lift: 0 12px 32px rgb(49 27 18 / 0.08);
+  --shadow-float: 0 18px 44px rgb(49 27 18 / 0.14);
+}
+
+@theme inline {
+  --color-espresso-950: var(--espresso-950);
+  --color-espresso-900: var(--espresso-900);
+  --color-cocoa-800: var(--cocoa-800);
+  --color-mocha-700: var(--mocha-700);
+  --color-cognac-600: var(--cognac-600);
+  --color-bronze-500: var(--bronze-500);
+  --color-bark-600: var(--bark-600);
+  --color-almond-200: var(--almond-200);
+  --color-sand-200: var(--sand-200);
+  --color-latte-100: var(--latte-100);
+  --color-cream-50: var(--cream-50);
+  --color-ivory-0: var(--ivory-0);
+  --color-field: var(--field);
+  --shadow-sm: var(--shadow-soft);
+  --shadow-md: var(--shadow-lift);
+  --shadow-lg: var(--shadow-float);
+}
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Sinhala Sangam MN", "Noto Sans Sinhala", sans-serif;
+  --font-brand: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-cream-50 text-espresso-900 antialiased; }
+  :focus-visible { outline: 2px solid var(--cognac-600); outline-offset: 2px; }
+  /* cognac is too dim on the dark bands, so focus rings switch to bronze there */
+  header :focus-visible, footer :focus-visible { outline-color: var(--bronze-500); }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@layer components {
+  .hero-bg {
+    background:
+      radial-gradient(52rem 26rem at 88% -8%, rgb(184 131 75 / 0.14), transparent 62%),
+      linear-gradient(135deg, var(--espresso-950) 0%, var(--espresso-900) 52%, var(--cocoa-800) 100%);
+  }
+  .card { @apply rounded-xl border border-sand-200 bg-ivory-0 shadow-sm; }
+  .btn-primary {
+    @apply btn text-ivory-0 shadow-sm;
+    background-image: linear-gradient(135deg, var(--espresso-900), var(--cocoa-800));
+    background-size: 220% 100%;
+    background-position: 0 0;
+    transition: background-position 0.3s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary:hover:not(:disabled) { background-position: 100% 0; box-shadow: var(--shadow-lift); }
+  .btn-secondary { @apply btn border border-sand-200 bg-ivory-0 text-espresso-900 hover:border-mocha-700 hover:bg-latte-100; }
+  .field { @apply h-11 w-full rounded-lg border border-sand-200 bg-field px-3 text-sm text-espresso-900 transition-colors placeholder:text-bark-600/60 hover:bg-latte-100/60 aria-[invalid=true]:border-red-600; }
+  .label { @apply mb-1.5 block text-xs font-semibold text-bark-600; }
+  .tag { @apply inline-flex items-center rounded-full border border-sand-200 bg-ivory-0 px-2.5 py-0.5 text-xs font-medium text-espresso-900; }
+  .tag-bag { @apply inline-flex items-center rounded-full border border-cognac-600/25 bg-latte-100 px-2.5 py-0.5 text-xs font-semibold text-cognac-600; }
+  .alert { @apply rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800; }
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+}
