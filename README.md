@@ -175,3 +175,21 @@ Use your GitHub `noreply` address as the commit email if you do not want your ad
 - Free tiers sleep when idle, so the first request after a pause is slow.
 - The privacy notice is a prototype text, not legal advice. A real service would need an imprint,
   a reviewed privacy policy, a deletion process and a proper payment and ticketing provider.
+
+  
+## Contributors & Role Distribution
+
+This project was developed collaboratively as an academic portfolio prototype (sample fares only; no real tickets or live payments are processed).
+
+- **Dhananji Wanigawitharana (@dhanu3107) — Project Lead (~60%)**
+  - Product scope, problem framing, and global student/expat user journey design (`/`, `/flights/search`, `/checkout/[offerId]`, `/track`)
+  - UI/UX layout polish, Espresso Brown & Cream design system, and responsive frontend verification (`veyora-web`)
+  - Multi-language (`EN` / `DE` / `SI`) flows, baggage-rule copy (35–40 kg), and EU DSGVO Art. 6(1)(b) data-minimal checkout messaging
+  - Functional end-to-end testing, portfolio screenshots, and project documentation (`README.md`)
+
+- **Sadeepa (@sadee22) — Supporting Collaborator (~40%)**
+  - Decoupled architecture review & backend structure guidance (`Next.js` frontend + `FastAPI` backend separation, `veyora-backend`)
+  - Code review for API integration patterns (Duffel-ready adapter, `DEMO_PORTFOLIO` hub-and-spoke routing logic, and configurable markup flow)
+  - Security & secret hygiene review (`.gitignore` rules, `.env.example` templates, API key/credential leak checks, and sandbox-only `duffel_live_` rejection guard)
+  - Environment setup troubleshooting, macOS local run verification, and deployment configuration review (`render.yaml`, `start-demo.sh`)
+
