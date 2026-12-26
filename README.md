@@ -183,7 +183,7 @@ Veyora was built collaboratively end-to-end as a 2-person academic portfolio pro
 
 - **Dhananji Wanigawitharana (@dhanu3107) — Project Lead & Backend / API Developer**
   - Designed and managed the decoupled FastAPI backend (`veyora-backend`) and REST API endpoints for flight search (`GET /api/v1/flights/search`), booking requests (`POST /api/v1/bookings`), and staff operations (`/api/v1/admin/*`)
-  - Configured environment-based API key management and secret hygiene (`.env`, `.env.example`, `.gitignore`, `pydantic-settings` config, `DUFFEL_API_TOKEN` handling, and optional `GEMINI_API_KEY` reservation)
+  - Configured environment-based API key management and secret hygiene (`.env`, `.env.example`, `.gitignore`, `pydantic-settings` config, `DUFFEL_API_TOKEN` handling)
   - Implemented switching logic between `DEMO_PORTFOLIO` mode and `DUFFEL_SANDBOX` mode, including the startup safety guard that rejects `duffel_live_` keys
   - Worked on JWT authentication (`OAuth2PasswordBearer`) for protected admin routes, Pydantic validation (including required `dsgvo_consent`), dynamic markup settings, and database configuration (local SQLite `veyora_v2.db` with optional PostgreSQL via `DATABASE_URL`)
   - Coordinated project documentation (`README.md`) and end-to-end flow verification
