@@ -177,19 +177,18 @@ Use your GitHub `noreply` address as the commit email if you do not want your ad
   a reviewed privacy policy, a deletion process and a proper payment and ticketing provider.
 
   
-## Contributors & Role Distribution
+## Team & Collaboration
 
-This project was developed collaboratively as an academic portfolio prototype (sample fares only; no real tickets or live payments are processed).
+Veyora was built collaboratively end-to-end as a 2-person academic portfolio prototype (sample fares only; no real tickets or live payments are processed). Both contributors worked together on product decisions, architecture discussions, and testing, with primary ownership areas below:
 
-- **Dhananji Wanigawitharana (@dhanu3107) — Project Lead **
-  - Product scope, problem framing, and global student/expat user journey design (`/`, `/flights/search`, `/checkout/[offerId]`, `/track`)
-  - UI/UX layout polish, Espresso Brown & Cream design system, and responsive frontend verification (`veyora-web`)
-  - Multi-language (`EN` / `DE` / `SI`) flows, baggage-rule copy (35–40 kg), and EU DSGVO Art. 6(1)(b) data-minimal checkout messaging
-  - Functional end-to-end testing, portfolio screenshots, and project documentation (`README.md`)
+- **Dhananji Wanigawitharana (@dhanu3107) — Project Lead & Backend / API Developer**
+  - Designed and managed the decoupled FastAPI backend (`veyora-backend`) and REST API endpoints for flight search (`GET /api/v1/flights/search`), booking requests (`POST /api/v1/bookings`), and staff operations (`/api/v1/admin/*`)
+  - Configured environment-based API key management and secret hygiene (`.env`, `.env.example`, `.gitignore`, `pydantic-settings` config, `DUFFEL_API_TOKEN` handling, and optional `GEMINI_API_KEY` reservation)
+  - Implemented switching logic between `DEMO_PORTFOLIO` mode and `DUFFEL_SANDBOX` mode, including the startup safety guard that rejects `duffel_live_` keys
+  - Worked on JWT authentication (`OAuth2PasswordBearer`) for protected admin routes, Pydantic validation (including required `dsgvo_consent`), dynamic markup settings, and database configuration (local SQLite `veyora_v2.db` with optional PostgreSQL via `DATABASE_URL`)
+  - Coordinated project documentation (`README.md`) and end-to-end flow verification
 
-- **Sadeepa (@sadee22) — Supporting Collaborator **
-  - Decoupled architecture review & backend structure guidance (`Next.js` frontend + `FastAPI` backend separation, `veyora-backend`)
-  - Code review for API integration patterns (Duffel-ready adapter, `DEMO_PORTFOLIO` hub-and-spoke routing logic, and configurable markup flow)
-  - Security & secret hygiene review (`.gitignore` rules, `.env.example` templates, API key/credential leak checks, and sandbox-only `duffel_live_` rejection guard)
-  - Environment setup troubleshooting, macOS local run verification, and deployment configuration review (`render.yaml`, `start-demo.sh`)
-
+- **Sadeepa (@sadee22) — Supporting Collaborator (Frontend, Review & Testing)**
+  - Supported the Next.js (`veyora-web`) frontend interface, Espresso Brown & Cream design system, responsive layouts, and multi-language (`EN` / `DE` / `SI`) user experience
+  - Assisted with architecture and code review across backend/frontend integration, hub-and-spoke routing logic, and fare display checks (keeping wholesale pricing hidden from customer views)
+  - Conducted security/secret-leak verification before publishing, cross-machine macOS setup troubleshooting, automated test checks, and deployment configuration review (`render.yaml`, `start-demo.sh`)
